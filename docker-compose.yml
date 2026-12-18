@@ -1,0 +1,15 @@
+services:
+  kl-inventaris:
+    build: .
+    image: kl-inventaris-shared:kategori-aset-custom-v1-20261218
+    container_name: kl-inventaris-shared
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      INVENTORY_PASSWORD_RAKA: ${INVENTORY_PASSWORD_RAKA:?Set INVENTORY_PASSWORD_RAKA in .env}
+      INVENTORY_PASSWORD_DONI: ${INVENTORY_PASSWORD_DONI:?Set INVENTORY_PASSWORD_DONI in .env}
+      INVENTORY_PASSWORD_ARGA: ${INVENTORY_PASSWORD_ARGA:?Set INVENTORY_PASSWORD_ARGA in .env}
+      DATA_DIR: /data
+    volumes:
+      - ${DATA_VOLUME_PATH:-./data}:/data
